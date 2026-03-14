@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grindlab Marketing Strategy — 18-Month Growth Plan</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafaf8; color: #2C2C2A; line-height: 1.6; padding: 2rem; max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 28px; font-weight: 600; margin-bottom: 4px; color: #1a1a1a; }
+  h2 { font-size: 20px; font-weight: 600; margin: 2rem 0 1rem; color: #1a1a1a; border-bottom: 2px solid #1D9E75; padding-bottom: 6px; }
+  h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .subtitle { font-size: 15px; color: #888780; margin-bottom: 2rem; }
+  .scenario-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+  .scenario-btn { padding: 8px 16px; font-size: 13px; border-radius: 8px; border: 1.5px solid #d3d1c7; background: #fff; color: #5F5E5A; cursor: pointer; font-weight: 500; transition: all 0.2s; }
+  .scenario-btn:hover { border-color: #1D9E75; color: #0F6E56; }
+  .scenario-btn.active { border-color: #1D9E75; background: rgba(29,158,117,0.08); color: #0F6E56; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 2rem; }
+  .metric-card { background: #fff; border-radius: 10px; padding: 14px 16px; border: 1px solid #e8e8e4; }
+  .metric-card .label { font-size: 11px; color: #888780; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .metric-card .value { font-size: 26px; font-weight: 700; color: #1a1a1a; }
+  .metric-card .sub { font-size: 12px; color: #B4B2A9; margin-top: 2px; }
+  .chart-container { position: relative; width: 100%; height: 340px; margin-bottom: 2rem; background: #fff; border-radius: 12px; border: 1px solid #e8e8e4; padding: 16px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #888780; margin-bottom: 10px; }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .legend .dot { width: 10px; height: 10px; border-radius: 2px; }
+  .legend .dash { width: 20px; height: 0; border-top: 2px dashed #B4B2A9; }
+  .channels-grid { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; margin-bottom: 2rem; }
+  @media (max-width: 700px) { .channels-grid { grid-template-columns: 1fr; } }
+  .channel-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; cursor: pointer; border-radius: 8px; transition: background 0.15s; }
+  .channel-row:hover { background: rgba(29,158,117,0.04); }
+  .channel-row .icon { font-size: 16px; width: 24px; text-align: center; }
+  .channel-row .name { font-size: 13px; width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { height: 8px; background: #f1efe8; border-radius: 4px; overflow: hidden; flex: 1; min-width: 60px; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+  .channel-row .stat { font-size: 12px; color: #888780; min-width: 70px; text-align: right; }
+  .channel-detail { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; position: relative; }
+  .channel-detail .accent { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 12px 0 0 12px; }
+  .channel-detail .close { position: absolute; right: 12px; top: 10px; background: none; border: none; font-size: 20px; cursor: pointer; color: #B4B2A9; }
+  .channel-detail p { font-size: 13px; line-height: 1.7; margin-bottom: 10px; color: #5F5E5A; }
+  .channel-detail .label-bold { font-weight: 600; color: #2C2C2A; }
+  .channel-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .channel-stat { background: #fafaf8; border-radius: 8px; padding: 6px 14px; }
+  .channel-stat .cs-label { font-size: 10px; color: #B4B2A9; text-transform: uppercase; letter-spacing: 0.3px; }
+  .channel-stat .cs-value { font-size: 15px; font-weight: 600; }
+  .table-wrap { background: #fff; border-radius: 12px; border: 1px solid #e8e8e4; padding: 1rem; margin-bottom: 2rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 620px; }
+  th { padding: 8px; text-align: right; font-weight: 600; color: #888780; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; border-bottom: 2px solid #e8e8e4; }
+  td { padding: 7px 8px; text-align: right; border-bottom: 1px solid #f1efe8; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.spike { background: rgba(83, 74, 183, 0.03); }
+  .green { color: #1D9E75; }
+  .red { color: #A32D2D; }
+  .bold { font-weight: 600; }
+  .footnote { font-size: 11px; color: #B4B2A9; line-height: 1.7; margin-top: 1rem; }
+  .show-more { font-size: 12px; color: #1D9E75; background: none; border: none; cursor: pointer; padding: 4px 0; margin-top: 4px; }
+  .show-more:hover { text-decoration: underline; }
+  .doughnut-container { position: relative; height: 220px; }
+  .toc { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 2rem; }
+  .toc a { color: #1D9E75; text-decoration: none; font-size: 14px; display: block; padding: 3px 0; }
+  .toc a:hover { text-decoration: underline; }
+  .intro-section { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 1.25rem; margin-bottom: 2rem; }
+  .intro-section p { font-size: 14px; line-height: 1.8; margin-bottom: 10px; color: #444441; }
+  .milestone-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f1efe8; }
+  .milestone-row:last-child { border-bottom: none; }
+  .milestone-dot { width: 10px; height: 10px; border-radius: 50%; background: #1D9E75; flex-shrink: 0; }
+  .milestone-date { font-size: 13px; font-weight: 600; min-width: 100px; }
+  .milestone-text { font-size: 13px; color: #5F5E5A; }
+</style>
+</head>
+<body>
+
+<h1>Grindlab Marketing Strategy</h1>
+<p class="subtitle">18-month growth plan by channel — April 2026 through September 2027</p>
+
+<div class="toc">
+  <strong style="font-size: 13px; color: #888780; text-transform: uppercase; letter-spacing: 0.5px;">Contents</strong>
+  <a href="#overview">The plan at a glance</a>
+  <a href="#projections">Growth projections & what-if scenarios</a>
+  <a href="#channels">Channel-by-channel breakdown</a>
+  <a href="#table">Monthly detail table</a>
+  <a href="#milestones">Key milestones & decision gates</a>
+</div>
+
+<div id="overview" class="intro-section">
+  <h3 style="margin-bottom: 10px;">The plan in one paragraph</h3>
+  <p>Grindlab launches April 1, 2026 at $18/month (Basic) and $39/month (Premium) with a 14-day free trial. Growth comes from 12 channels working simultaneously — no single channel carries the business. The first 90 days are powered by influencer partnerships, the road trip, and existing email subscribers. Months 4-9 see paid ads, SEO, and the ambassador program ramp up. By month 12, referral mechanics and professional affiliates are compounding. </p>
+  <p>Total marketing budget: ~$10,000 for year one. Monthly tool costs: ~$350/month. The strategy is designed for a one-person marketing operation with AI assistance — organic-first, partnership-driven, with paid amplification only on proven channels.</p>
+  <p style="margin-bottom: 0;"><strong>The math that matters:</strong> At 30% trial-to-paid conversion and 8% monthly churn, every 100 trials yields ~30 paying subscribers, ~22 of whom are still paying six months later. Every channel is evaluated against this funnel.</p>
+</div>
+
+<h2 id="projections">Growth projections</h2>
+<p style="font-size: 14px; color: #5F5E5A; margin-bottom: 1rem;">Select a scenario to see how the numbers change. Base case uses 30% trial conversion, 8% monthly churn. What-if scenarios model specific events.</p>
+
+<div class="scenario-bar" id="scenarioBar"></div>
+<div class="metrics" id="metricsGrid"></div>
+
+<div class="legend" id="legendBox"></div>
+<div class="chart-container">
+  <canvas id="mainChart"></canvas>
+</div>
+
+<h2 id="channels">Channel-by-channel breakdown</h2>
+<p style="font-size: 14px; color: #5F5E5A; margin-bottom: 1rem;">Click any channel to see the full strategy, timeline, and cost. Bars show total subscriber contribution over 18 months.</p>
+
+<div class="channels-grid">
+  <div>
+    <div id="channelList"></div>
+    <button class="show-more" id="showMoreBtn" onclick="toggleChannels()">Show all 13 channels →</button>
+  </div>
+  <div class="doughnut-container">
+    <canvas id="doughnutChart"></canvas>
+  </div>
+</div>
+
+<div id="channelDetail" style="display:none;"></div>
+
+<h2 id="table">Monthly detail</h2>
+<div class="table-wrap">
+  <table id="monthlyTable"></table>
+</div>
+
+<h2 id="milestones">Key milestones & decision gates</h2>
+<div class="intro-section" id="milestones-list">
+  <div class="milestone-row"><div class="milestone-dot"></div><div class="milestone-date">Apr 1, 2026</div><div class="milestone-text">LAUNCH DAY + road trip departure. Purchase page switches to trial. All channels activate.</div></div>
+  <div class="milestone-row"><div class="milestone-dot"></div><div class="milestone-date">Mid-May '26</div><div class="milestone-text">Bar Poker Open GO/NO-GO gate: 60+ paying subscribers. If not met, reassess event sponsorship spend.</div></div>
+  <div class="milestone-row"><div class="milestone-dot"></div><div class="milestone-date">Jun 2026</div><div class="milestone-text">In-app referral mechanic live. Professional Affiliate program launches. All 4 growth layers active.</div></div>
+  <div class="milestone-row"><div class="milestone-dot"></div><div class="milestone-date">Jul-Oct '26</div><div class="milestone-text">Europe leg: London, Malta, Prague, Barcelona. International content + iGaming industry connections.</div></div>
+  <div class="milestone-row"><div class="milestone-dot" style="background:#534AB7;"></div><div class="milestone-date">~Nov 2026</div><div class="milestone-text">Tour self-sustaining target: MRR covers monthly operating + living costs.</div></div>
+  <div class="milestone-row"><div class="milestone-dot"></div><div class="milestone-date">Nov-Dec '26</div><div class="milestone-text">Vegas (5 weeks) + LA: biggest signup opportunity of tour. 800+ tables, 20+ rooms.</div></div>
+  <div class="milestone-row"><div class="milestone-dot"></div><div class="milestone-date">Jan 2027</div><div class="milestone-text">Australia decision gate: only book flights if revenue is on track. SF Bay Area (free housing) provides budget buffer.</div></div>
+  <div class="milestone-row"><div class="milestone-dot"></div><div class="milestone-date">Apr 2027</div><div class="milestone-text">Home base established in Tulsa. Tour complete. Operations mode begins. $850/mo rent.</div></div>
+  <div class="milestone-row"><div class="milestone-dot" style="background:#D85A30;"></div><div class="milestone-date">May-Jun '27</div><div class="milestone-text">WSOP Vegas trip (2 weeks). Year 1 anniversary. Target: 400+ paying subs, $7,000+ MRR.</div></div>
+  <div class="milestone-row"><div class="milestone-dot"></div><div class="milestone-date">Sep 2027</div><div class="milestone-text">18-month mark. Target: 500+ paying subs, $9,000+ MRR, $4,500+ surplus after costs.</div></div>
+</div>
+
+<div class="footnote" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e8e8e4;">
+  <p><strong>How to read this document:</strong> The projections model each channel independently, then apply trial-to-paid conversion and monthly churn to get net paying subscribers. In reality, channels interact — a podcast appearance drives Leak Finder completions, which trigger email nurture, which converts to trial. The model is conservative about these compound effects. Numbers are directional, not precise.</p>
+  <p style="margin-top: 6px;"><strong>What's NOT in this model:</strong> Premium tier upgrades ($39/mo subs are modeled at $18), annual plan revenue acceleration, or organic word-of-mouth beyond the referral program. All three would improve the numbers.</p>
+  <p style="margin-top: 6px;">Last updated: March 14, 2026. Grindlab — grindlab.ai</p>
+</div>
+
+<script>
+const CHANNELS = [
+  { id:"seo", name:"SEO & free tools", icon:"🔍", color:"#1D9E75",
+    description:"Blog posts, Leak Finder, Tilt Assessment, Bankroll Calculator, and Equity Calculator driving organic search traffic. Zero domain authority at launch means this is a slow burn — a credibility asset for 6-12 months, not an instant traffic source.",
+    strategy:"4 blog posts live now. Target keywords: 'how to study poker' (500/mo), 'best poker tools' (2,500+ cluster), 'poker mental game' (1,000+ cluster). Free tools convert at 5-12% to email capture. Competitor alternative pages ('GTO Wizard alternative') target high-intent $7 CPC buyers post-launch. Organic search ceiling at month 6 is 1,000-2,000 monthly visitors given zero starting domain authority.",
+    timeline:"Month 1-3: 200-500 monthly visitors. Month 6: 1,000-2,000. Month 12: 3,000-5,000. Need backlinks to break past 5K/mo.",
+    monthlyNew:[2,3,5,7,10,14,18,22,26,30,35,40,45,50,55,58,60,62], cost:"$0 direct. Time investment only." },
+  { id:"influencers", name:"Influencer partnerships", icon:"🎬", color:"#534AB7",
+    description:"YouTube poker creators and strategy channels. ~90 contacts identified and enriched. Lead with product access, not money — the product demo IS the pitch. The dream play: a Brad Owen 30-day challenge series ($3-5K, 3-5 videos documenting real results).",
+    strategy:"Wave 1 (Mar 24): Coaches, 2-3 personalized messages/day. Wave 2 (Apr 1-14): Mid-tier content creators + influencers. Wave 3 (Apr 15+): Large influencers with conversion data. Budget: $500-2K for mid-tier, $2-5K for large. Content concepts they can't get elsewhere: Leak Finder reaction video, drill tool challenge, study plan from their own hands.",
+    timeline:"2-4 secured by launch. Ramp to 8-12 active partnerships by month 6. Top performers get sponsorship proposals May/June.",
+    monthlyNew:[0,5,15,20,12,25,20,15,20,25,18,22,25,20,18,22,25,20], cost:"$3,000-8,000 total year 1. Self-funding after month 4 from subscriber revenue." },
+  { id:"coaches", name:"Coach partnerships", icon:"🎓", color:"#D85A30",
+    description:"Individual poker coaches (1-on-1 or small group) who integrate Grindlab into their practice. Grindlab makes coaching sessions more effective — organized prep, tracked assignments between sessions, spaced repetition on what the coach teaches. The coach doesn't change what they do; their students just retain more.",
+    strategy:"Coach integration guide: 'How to use Grindlab with your coaching practice.' Coaches recommend to students as the study tool between sessions. Coaches get 30% lifetime commission — the longest tail of any channel. 12 partnership options from free integration to white-label.",
+    timeline:"Wave 1 outreach March 24. Target: 3-5 active coach partners by month 3, 10-15 by month 9.",
+    monthlyNew:[0,1,3,5,6,7,7,8,9,9,10,11,11,12,12,13,13,14], cost:"30% lifetime commission ($5.40/sub/mo). No upfront cost." },
+  { id:"courseSellers", name:"Course seller partnerships", icon:"📚", color:"#C44D18",
+    description:"Poker course creators and training site operators who sell video courses, membership sites, or structured curriculum. Their students already want to learn — Grindlab makes the courses stick. Course sellers get a retention tool for their students and a new revenue stream from recommendations.",
+    strategy:"Position Grindlab as the study layer their courses are missing. Course sellers recommend Grindlab as the companion tool for retaining course material. Co-branded study plans that map to their curriculum. 30% lifetime commission. Different pitch than coaches: coaches sell time, course sellers sell content at scale.",
+    timeline:"Wave 2 outreach starts April 1. Target: 2-3 active course seller partners by month 3, 8-12 by month 9.",
+    monthlyNew:[0,1,2,3,4,5,5,6,6,6,6,7,7,8,8,9,9,10], cost:"30% lifetime commission ($5.40/sub/mo). No upfront cost." },
+  { id:"ambassadors", name:"Player ambassadors", icon:"🤝", color:"#639922",
+    description:"Live poker players who are regulars at a room, run home games, or have a local poker reputation. This is in-person word of mouth — NOT an online affiliate play. They mention Grindlab at the table, carry QR cards, demo the Leak Finder on their phone. Their tool is their reputation.",
+    strategy:"Phil recruits personally during road trip (Apr-Jun). Target: the player who's already 'the poker knowledge person' at their table. Kit: personal referral QR card, demo access, ambassador brief, private Discord channel. $6/month per active paying referral — no cap. A home game organizer with 10 players who sign up = $60/mo passive.",
+    timeline:"Recruitment begins April road trip. Target: 10-15 active ambassadors by June, each averaging 8-12 active referrals.",
+    monthlyNew:[0,0,3,5,8,12,15,15,18,18,20,20,22,22,24,24,25,25], cost:"$6/sub/mo (33% of $18). Self-funding by design." },
+  { id:"social", name:"Social media", icon:"📱", color:"#185FA5",
+    description:"X/Twitter (@Grindlab_AI), Instagram (@grindlabpoker), TikTok (@grindlabpoker), YouTube (@GrindlabAI), Rumble (@grindlabpoker). LinkedIn not yet set up. Buffer schedules X/IG/TikTok/YouTube. Karen edits all video at $20/video under 60 seconds.",
+    strategy:"15-20 pieces/week across 8 content series. Phil's time: ~80 min/week of creation, Karen handles all post-production. Cross-post chain: YouTube Shorts → IG Reels → TikTok → Rumble. 60/30/10 content mix: pure value / methodology / promotion. Road trip is the content goldmine — every room, every city, every session is material.",
+    timeline:"Building audience now. Social drives awareness and trust over 6-12 months. Direct conversions are secondary to building credibility for all other channels.",
+    monthlyNew:[2,3,4,5,6,8,10,12,14,16,18,20,22,24,26,28,30,32], cost:"Buffer $30/mo + Karen ~$600-800/mo + X Premium $4/mo = ~$650-850/mo" },
+  { id:"podcasts", name:"Podcast guesting", icon:"🎙️", color:"#D4537E",
+    description:"Phil as guest on poker podcasts AND entrepreneurship/education/building-in-public shows. The story: 55-year-old live poker player building an AI-powered development platform, traveling room to room in a van. Platforms: PodMatch ($32/mo), MatchMaker.fm (free), Podzay (free).",
+    strategy:"Tier 1 targets: Just Hands Poker, Chasing Poker Greatness, Thinking Poker, Crush Live Poker. Tier 2: Tournament Poker Edge, The Chip Race (European timing). Tier 3 stretch: PokerNews, DAT Poker, Joey Ingram. Also non-poker shows (entrepreneurship, learning, SaaS) for broader reach. Track conversions by source — top performers get sponsorship proposals in May/June.",
+    timeline:"Accept everything in first 2-3 weeks to build track record. Target: 2-4 poker appearances by month 3, 8-12 total by month 9.",
+    monthlyNew:[0,2,4,6,5,8,6,8,10,8,10,12,10,12,10,12,14,12], cost:"PodMatch $32/mo. Zero direct acquisition cost — it's awareness + credibility." },
+  { id:"ads", name:"Paid advertising", icon:"💰", color:"#BA7517",
+    description:"Reddit, YouTube, Instagram, Meta. Small test budgets post-launch. Ads are the amplifier, not the engine — they scale what's already working organically. Never the first or only channel.",
+    strategy:"Start with $250 YouTube test using best-performing organic content. Reddit ads targeting r/poker audience. Instagram/Meta retargeting Leak Finder quiz completers (people who already engaged with the product). Scale what converts, kill what doesn't. Total budget within $10K marketing allocation.",
+    timeline:"Test budgets April-May. Scale winners June+. Expect $15-25 CAC initially, optimize toward $10-15. Double spend on any channel consistently under $12 CAC.",
+    monthlyNew:[0,0,3,5,8,12,15,18,20,22,25,28,30,32,35,38,40,42], cost:"$250-500/mo months 1-3. $500-1,500/mo months 4-12. Scale with revenue — never spend more than 30% of MRR." },
+  { id:"roadtrip", name:"Road trip / live rooms", icon:"🚐", color:"#993C1D",
+    description:"18-month world poker tour. Apr-Jun: San Diego → South FL → Jacksonville → Mid-Atlantic. Jul-Oct: London → Malta → Prague → Barcelona. Nov-Dec: Vegas → LA/Scottsdale. Jan+: SF (free) → Australia → Texas → Tulsa home base. Every room Phil plays is content + ambassador recruitment + direct signups.",
+    strategy:"QR cards at every session. Leak Finder demos on phone at the table. Room tours become content for all platforms. Guerrilla signup targets per stop: San Diego 25-40, South FL 30-50, Mid-Atlantic 30-50, Vegas 60-100. Tour total estimate: 320-530 guerrilla trials + 1,500-2,500 digital signups from road trip content.",
+    timeline:"April 2026 through September 2027. Vegas (5 weeks, Nov) and South FL (3 weeks) are the highest-volume stops. Europe generates international content + iGaming connections. Content and ambassador effects compound beyond the direct guerrilla signups.",
+    monthlyNew:[5,8,8,10,8,6,8,6,8,15,10,5,5,8,5,3,3,3], cost:"Tour costs: $2,500-3,500/mo (housing, transport, food). This is Phil's lifestyle — not pure marketing spend." },
+  { id:"coldEmail", name:"Cold email outreach", icon:"📧", color:"#5F5E5A",
+    description:"Instantly infrastructure is live and warmed. 16.1K purchased leads have produced 0 human replies from 250 sends. This is an angle problem — the current copy requires readers to self-identify as bad studiers, which nobody does. The engine works; the fuel is wrong.",
+    strategy:"Copy audit and new angles needed. Better list sources: Twitter follower scraping of @GTOWizard/@UpswingPoker (Phantombuster ~$120/mo), YouTube comment outreach, poker coach LinkedIn research. Angle by list type: study-tool followers get the science angle, coaches get the retention angle, tournament players get the preparation angle. If still 0 results at 1,000 sends, redirect $97/mo to paid ads.",
+    timeline:"Fix copy and test new lists April-May. Decision point at 1,000 total sends: if still nothing, kill the channel and reallocate budget.",
+    monthlyNew:[0,1,2,3,4,5,5,6,6,7,7,8,8,8,8,8,8,8], cost:"Instantly $97/mo. Phantombuster ~$120/mo. Biggest cost with zero proven ROI — watching closely." },
+  { id:"affiliates", name:"Professional online affiliates", icon:"🔗", color:"#854F0B",
+    description:"Discord server operators (500-2,000 members), poker newsletter writers, forum moderators, social media accounts with poker audiences. They understand affiliate marketing and want a clean tracking dashboard. Different from player ambassadors — these are online-first operators.",
+    strategy:"30% recurring commission for 12 months, then 15%. Rewardful integration needed (Clint builds April-May). After integration: list on ShareASale or PartnerStack marketplace for passive discovery. Target operators of poker Discords, Facebook groups, and niche newsletters who already recommend tools to their communities.",
+    timeline:"Rewardful integration April-May. Formal launch May-June with recruitment push. Target: 5-10 active affiliates by June, 15-20 by month 12.",
+    monthlyNew:[0,0,0,2,4,6,8,10,12,14,15,16,18,18,20,20,22,22], cost:"30% commission for 12 months ($5.40/sub/mo). No upfront cost. Deferred until they produce." },
+  { id:"referral", name:"Referral & word of mouth", icon:"💬", color:"#3C3489",
+    description:"SparkLoop referral program active on email list now. 4 tiers: 1 referral = Pre-Session Protocol PDF, 3 = 60-day trial, 5 = first month free, 10 = year free. Post-launch: in-app referral mechanic makes sharing frictionless (Clint builds May-June).",
+    strategy:"Every satisfied subscriber is a potential referrer. Target: 20-30% of subscribers participate. Average 1.5-2 referrals per participant. In-app mechanic removes friction. This channel compounds — the larger the subscriber base, the more referrals it generates. By month 12+, this should be a top-3 channel.",
+    timeline:"Active now via SparkLoop on emails 1/3/6 of nurture sequence. In-app mechanic May-June. Becomes the compounding growth engine.",
+    monthlyNew:[1,2,3,4,6,8,10,12,15,18,20,22,25,28,30,32,35,38], cost:"Free months/credits to referrers. Net positive unit economics — a free month costs $18 but each referral generates $18+/mo recurring." },
+  { id:"events", name:"Live events & sponsorship", icon:"🏆", color:"#0F6E56",
+    description:"Bar Poker Open is the first evaluation target (mid-May GO/NO-GO at 60+ paying subs). Irish Open in Dublin (March 26-April 6, 3,000+ players). Goliath in UK (July, 5,000+ players — Europe's largest tournament). WSOP (May 2027). Events = concentrated exposure to thousands of poker players.",
+    strategy:"Phase 1: Attend and network (no booth cost). Use events for content, ambassador recruitment, and direct demos. Phil is already at these events as a player — the marketing is embedded in the experience. Phase 2 (post-revenue): Evaluate sponsorship ROI based on Phase 1 conversion data. Only pay for a booth/sponsorship when the math works.",
+    timeline:"Irish Open March 26. BPO decision mid-May. Goliath July. Event sponsorship spend only after 60+ subscribers proves demand exists.",
+    monthlyNew:[3,0,0,2,3,0,5,0,3,8,4,2,0,3,5,2,3,5], cost:"Phase 1: $0 extra (attending as player). Phase 2: $500-2,000/event only if Phase 1 conversion data justifies it." }
+];
+
+const SCENARIOS = {
+  base: { label:"Base case", multiplier:1.0, churn:0.08, trialConvert:0.30 },
+  optimistic: { label:"Optimistic", multiplier:1.4, churn:0.06, trialConvert:0.38 },
+  conservative: { label:"Conservative", multiplier:0.65, churn:0.10, trialConvert:0.25 },
+  viralHit: { label:"What if: viral moment", multiplier:1.0, churn:0.08, trialConvert:0.30, spikes:{3:80,4:40} },
+  noAds: { label:"What if: no paid ads", multiplier:1.0, churn:0.08, trialConvert:0.30, disableChannels:["ads"] },
+  influencerWin: { label:"What if: Brad Owen challenge", multiplier:1.0, churn:0.07, trialConvert:0.30, spikes:{5:120,6:60,7:30} }
+};
+
+const MONTHS = ["Apr '26","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan '27","Feb","Mar","Apr '27","May","Jun","Jul","Aug","Sep '27"];
+
+let currentScenario = "base";
+let showAllChannels = false;
+let selectedChannel = null;
+let mainChart = null;
+let donutChart = null;
+
+function calc(scn) {
+  const s = SCENARIOS[scn];
+  let total = 0;
+  const monthly = [];
+  const chTotals = {};
+  CHANNELS.forEach(c => chTotals[c.id] = 0);
+  for (let m = 0; m < 18; m++) {
+    let trials = 0;
+    CHANNELS.forEach(c => {
+      if (s.disableChannels && s.disableChannels.includes(c.id)) return;
+      trials += c.monthlyNew[m] * s.multiplier;
+    });
+    let spike = 0;
+    if (s.spikes && s.spikes[m]) { spike = s.spikes[m]; trials += spike; }
+    const paying = Math.round(trials * s.trialConvert);
+    const churned = Math.round(total * s.churn);
+    total = Math.max(0, total + paying - churned);
+    CHANNELS.forEach(c => {
+      if (s.disableChannels && s.disableChannels.includes(c.id)) return;
+      chTotals[c.id] += Math.round(c.monthlyNew[m] * s.multiplier * s.trialConvert / 0.30);
+    });
+    monthly.push({ month:m, label:MONTHS[m], newTrials:Math.round(trials), newPaying:paying, churned, totalSubs:total, mrr:total*18, spike });
+  }
+  return { monthly, chTotals };
+}
+
+function render() {
+  const proj = calc(currentScenario);
+  const s = SCENARIOS[currentScenario];
+  const f = proj.monthly[17], m6 = proj.monthly[5], m12 = proj.monthly[11];
+  const gate60 = proj.monthly.findIndex(m => m.totalSubs >= 60);
+
+  // Scenario buttons
+  let btns = '';
+  for (const [k, v] of Object.entries(SCENARIOS)) {
+    btns += `<button class="scenario-btn ${k===currentScenario?'active':''}" onclick="setScenario('${k}')">${v.label}</button>`;
+  }
+  document.getElementById('scenarioBar').innerHTML = btns;
+
+  // Metrics
+  const cards = [
+    { label:"Month 6 subs", value:m6.totalSubs, sub:`$${m6.mrr.toLocaleString()} MRR` },
+    { label:"Month 12 subs", value:m12.totalSubs, sub:`$${m12.mrr.toLocaleString()} MRR` },
+    { label:"Month 18 subs", value:f.totalSubs, sub:`$${f.mrr.toLocaleString()} MRR` },
+    { label:"60-sub gate", value: gate60>=0?MONTHS[gate60]:"—", sub: gate60>=0?`Month ${gate60+1}`:"Not reached" },
+  ];
+  document.getElementById('metricsGrid').innerHTML = cards.map(c =>
+    `<div class="metric-card"><div class="label">${c.label}</div><div class="value">${c.value}</div><div class="sub">${c.sub}</div></div>`
+  ).join('');
+
+  // Legend
+  let legend = `<span><span class="dot" style="background:#1D9E75"></span>Subscribers</span>
+    <span><span class="dot" style="background:#534AB7"></span>MRR ($)</span>`;
+  if (currentScenario !== 'base') legend += `<span><span class="dash"></span>Base case</span>`;
+  document.getElementById('legendBox').innerHTML = legend;
+
+  // Main chart
+  const baseProj = calc('base');
+  const datasets = [
+    { label:"Total paying subscribers", data:proj.monthly.map(m=>m.totalSubs), borderColor:"#1D9E75", backgroundColor:"rgba(29,158,117,0.06)", fill:true, tension:0.3, pointRadius:3, pointHoverRadius:6, borderWidth:2.5 },
+  ];
+  if (currentScenario !== 'base') {
+    datasets.push({ label:"Base case", data:baseProj.monthly.map(m=>m.totalSubs), borderColor:"#B4B2A9", borderDash:[6,4], fill:false, tension:0.3, pointRadius:0, borderWidth:1.5 });
+  }
+  datasets.push({ label:"MRR ($)", data:proj.monthly.map(m=>m.mrr), borderColor:"#534AB7", fill:false, tension:0.3, pointRadius:0, borderWidth:2, yAxisID:"y1" });
+
+  if (mainChart) mainChart.destroy();
+  mainChart = new Chart(document.getElementById('mainChart'), {
+    type:'line', data:{ labels:MONTHS, datasets },
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:ctx => ctx.dataset.yAxisID==='y1'?`MRR: $${ctx.raw.toLocaleString()}`:`${ctx.dataset.label}: ${ctx.raw}` }}},
+      scales:{ y:{title:{display:true,text:'Subscribers',font:{size:11}},grid:{color:'rgba(0,0,0,0.05)'},beginAtZero:true},
+        y1:{position:'right',title:{display:true,text:'MRR ($)',font:{size:11}},grid:{display:false},beginAtZero:true,ticks:{callback:v=>'$'+v.toLocaleString()}},
+        x:{ticks:{font:{size:10},maxRotation:45},grid:{display:false}} }}
+  });
+
+  // Channel list
+  const sorted = CHANNELS.slice().sort((a,b) => proj.chTotals[b.id] - proj.chTotals[a.id]);
+  const maxT = Math.max(...sorted.map(c=>proj.chTotals[c.id]));
+  const grandT = Object.values(proj.chTotals).reduce((a,b)=>a+b,0);
+  const showing = showAllChannels ? sorted : sorted.slice(0,6);
+  document.getElementById('channelList').innerHTML = showing.map(ch => {
+    const t = proj.chTotals[ch.id];
+    const pct = grandT>0?Math.round(t/grandT*100):0;
+    const w = maxT>0?Math.min(t/maxT*100,100):0;
+    return `<div class="channel-row" onclick="selectChannel('${ch.id}')">
+      <span class="icon">${ch.icon}</span>
+      <span class="name">${ch.name}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${ch.color}"></div></div>
+      <span class="stat">${t} (${pct}%)</span>
+    </div>`;
+  }).join('');
+  document.getElementById('showMoreBtn').textContent = showAllChannels ? '← Show fewer' : 'Show all 13 channels →';
+
+  // Doughnut
+  if (donutChart) donutChart.destroy();
+  donutChart = new Chart(document.getElementById('doughnutChart'), {
+    type:'doughnut',
+    data:{ labels:sorted.map(s=>s.name), datasets:[{ data:sorted.map(s=>proj.chTotals[s.id]), backgroundColor:sorted.map(s=>s.color), borderWidth:1, borderColor:'rgba(255,255,255,0.9)' }] },
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'55%',
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:ctx=>{ const tot=ctx.dataset.data.reduce((a,b)=>a+b,0); return `${ctx.label}: ${ctx.raw} (${Math.round(ctx.raw/tot*100)}%)`; }}}}}
+  });
+
+  // Channel detail
+  if (selectedChannel) {
+    const ch = CHANNELS.find(c=>c.id===selectedChannel);
+    if (ch) {
+      const peakMonth = Math.max(...ch.monthlyNew);
+      const avgMonth = Math.round(ch.monthlyNew.reduce((a,b)=>a+b,0)/18);
+      document.getElementById('channelDetail').style.display = 'block';
+      document.getElementById('channelDetail').innerHTML = `
+        <div class="channel-detail">
+          <div class="accent" style="background:${ch.color}"></div>
+          <button class="close" onclick="selectChannel(null)">×</button>
+          <h3 style="padding-left:8px;">${ch.icon} ${ch.name}</h3>
+          <div style="padding-left:8px;">
+            <p>${ch.description}</p>
+            <p><span class="label-bold">Strategy:</span> ${ch.strategy}</p>
+            <p><span class="label-bold">Timeline:</span> ${ch.timeline}</p>
+            <p><span class="label-bold">Cost:</span> ${ch.cost}</p>
+            <div class="channel-stats">
+              <div class="channel-stat"><div class="cs-label">18-mo total</div><div class="cs-value">${proj.chTotals[ch.id]} subs</div></div>
+              <div class="channel-stat"><div class="cs-label">Peak month</div><div class="cs-value">${peakMonth} trials</div></div>
+              <div class="channel-stat"><div class="cs-label">Avg/month</div><div class="cs-value">${avgMonth} trials</div></div>
+            </div>
+          </div>
+        </div>`;
+    }
+  } else {
+    document.getElementById('channelDetail').style.display = 'none';
+  }
+
+  // Table
+  let thead = '<thead><tr><th style="text-align:left">Month</th><th>New trials</th><th>→ Paying</th><th>Churned</th><th>Total subs</th><th>MRR</th></tr></thead>';
+  let tbody = '<tbody>' + proj.monthly.map(m =>
+    `<tr class="${m.spike>0?'spike':''}">
+      <td class="bold" style="text-align:left">${m.label}</td>
+      <td>${m.newTrials}${m.spike>0?' ⚡':''}</td>
+      <td class="green">+${m.newPaying}</td>
+      <td class="red">-${m.churned}</td>
+      <td class="bold">${m.totalSubs}</td>
+      <td>$${m.mrr.toLocaleString()}</td>
+    </tr>`
+  ).join('') + '</tbody>';
+  document.getElementById('monthlyTable').innerHTML = thead + tbody;
+}
+
+function setScenario(s) { currentScenario = s; render(); }
+function toggleChannels() { showAllChannels = !showAllChannels; render(); }
+function selectChannel(id) { selectedChannel = (selectedChannel === id) ? null : id; render(); }
+
+render();
+</script>
+</body>
+</html>
